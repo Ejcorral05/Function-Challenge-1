@@ -1,0 +1,78 @@
+#include <iostream>
+using namespace std;
+// For the Area of a circle
+double calculateArea(const double radius) {
+    const double PI = 3.141592653589793;
+    return PI * radius * radius;
+}
+// for the Area of a rectangle
+double calculateArea(const double length, const double width){
+return (length * width);
+}
+// for the perimeter of a circle
+double calculatePerimeter(const double radius) {
+    const double PI = 3.141592653589793;
+return 2 * (PI * radius);
+}
+// for the perimeter of a rectangle
+
+double calculatePerimeter(const double length, const double width) {
+    return 2 * (length + width);
+}
+
+int main() {
+    double width;
+    double length;
+    double rad;
+int shape;
+
+//  cin >> width ;
+//     cin >> length ;
+// cin >> rad;
+
+    do {
+// creating a menu table for the two shapes
+        cout << "Menu" << endl;
+        cout << "1. Circle Area" << endl;
+        cout << "2. Circle Perimeter" << endl;
+        cout << "3. Rectangle Perimeter" << endl;
+        cout << "4. Rectangle Area" << endl;
+        cout << "5. Quit" << endl;
+cin >> shape;
+
+switch (shape) {
+    // Circle
+    case 1:
+        cin >> rad;
+        cout << calculateArea(rad) << endl;
+        break;
+
+    case 2:
+        cin >> rad;
+        cout << calculatePerimeter(rad) << endl;
+        break;
+// Rectangle
+    case 3:
+        cin >> length;
+        cin >> width;
+        cout << calculatePerimeter(length, width) << endl;
+        break;
+
+    case 4:
+        cin >> length;
+        cin >> width;
+        cout << calculateArea(length, width) << endl;
+        break;
+
+    case 5:
+        cout << "quit" << endl;
+
+        break;
+
+    default:
+        cout << "Invalid Input." << endl;
+}
+    }while (shape != 5);
+
+    return 0;
+}
